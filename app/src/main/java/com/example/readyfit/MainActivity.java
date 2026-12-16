@@ -42,6 +42,13 @@ public class MainActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(v -> loginUser());
 
         btnOpenRegister.setOnClickListener(v -> openRegisterDialog());
+
+        // Keep an existing Firebase session instead of sending returning users
+        // back to an empty-looking login screen after every app launch.
+        if (auth.getCurrentUser() != null) {
+            btnLogin.setEnabled(false);
+            checkUserData();
+        }
     }
 
     // התחברות למשתמש קיים

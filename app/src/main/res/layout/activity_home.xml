@@ -155,7 +155,7 @@
 
             </LinearLayout>
 
-            <!-- כרטיס ניתוח חכם -->
+            <!-- Show feedback analysis and workout actions before the long monthly schedule. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -191,7 +191,6 @@
                     android:textColor="#C1C6BB"
                     android:textSize="15sp"
                     android:lineSpacingExtra="4dp" />
-
             </LinearLayout>
 
             <Button
@@ -206,6 +205,18 @@
                 android:layout_marginBottom="12dp" />
 
             <Button
+                android:id="@+id/btnPainResolved"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:text="הכאב חלף — בקשת תוכנית חזרה הדרגתית"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:backgroundTint="#8B6540"
+                android:visibility="gone"
+                android:layout_marginBottom="12dp" />
+
+            <Button
                 android:id="@+id/btnWorkoutHistory"
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
@@ -215,6 +226,32 @@
                 android:textStyle="bold"
                 android:backgroundTint="#596D35"
                 android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="התוכנית החודשית שלך"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtPlanStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="טוען את התוכנית החודשית..."
+                android:textColor="#C1C6BB"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout
+                android:id="@+id/monthlyPlanContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="20dp" />
 
             <Button
                 android:id="@+id/btnSettings"

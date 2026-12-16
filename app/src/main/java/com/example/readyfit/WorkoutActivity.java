@@ -43,6 +43,8 @@ public class WorkoutActivity extends AppCompatActivity {
     private long elapsedBeforePause = 0;
     private boolean stopwatchRunning = false;
     private boolean savingFeedback = false;
+    private String workoutPlanId;
+    private String workoutDate;
 
     private FirebaseFirestore db;
     private FirebaseAuth auth;
@@ -104,6 +106,8 @@ public class WorkoutActivity extends AppCompatActivity {
         String title = getIntent().getStringExtra("workoutTitle");
         String description = getIntent().getStringExtra("workoutDescription");
         String level = getIntent().getStringExtra("workoutLevel");
+        workoutPlanId = getIntent().getStringExtra("workoutPlanId");
+        workoutDate = getIntent().getStringExtra("workoutDate");
 
         exercises = getIntent().getStringArrayListExtra("workoutExercises");
 
@@ -312,6 +316,11 @@ public class WorkoutActivity extends AppCompatActivity {
 
                     if (pain) {
                         stopStopwatch();
+                        new MonthlyPlanManager().setPainStatus(true, false,
+                                new MonthlyPlanManager.ActionCallback() {
+                                    @Override public void onSuccess() { }
+                                    @Override public void onFailure(String error) { }
+                                });
 
                         new AlertDialog.Builder(this)
                                 .setTitle("דיווח על כאב נשמר")
@@ -333,6 +342,10 @@ public class WorkoutActivity extends AppCompatActivity {
 
                         // סימון האימון כהושלם וביטול התזכורות להיום
                         WorkoutReminderScheduler.markWorkoutCompleted(this);
+                        if (workoutPlanId != null && workoutDate != null) {
+                            new MonthlyPlanManager().markWorkoutCompleted(
+                                    workoutPlanId, workoutDate, workoutId);
+                        }
 
                         Toast.makeText(this,
                                 "כל הכבוד! סיימת את האימון והמשובים נשמרו.",
