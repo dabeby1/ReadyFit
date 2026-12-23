@@ -2,9 +2,10 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#151713"
+    android:background="@color/rf_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="READYFIT"
-            android:textColor="#8FA653"
+            android:textColor="@color/rf_accent"
             android:textSize="17sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -29,7 +30,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="הגדרות ופרופיל"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="30sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -40,8 +41,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="גיל"
-            android:textColor="#FFFFFF"
+            android:text="גיל" android:labelFor="@id/editSettingsAge"
+            android:textColor="@color/rf_text"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -51,18 +52,18 @@
             android:layout_height="55dp"
             android:hint="גיל"
             android:inputType="number"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#777777"
-            android:backgroundTint="#8FA653"
-            android:layout_marginBottom="20dp" />
+            android:textColor="@color/rf_text"
+            android:textColorHint="@color/rf_text_muted"
+
+            android:layout_marginBottom="20dp" android:background="@drawable/readyfit_input" />
 
         <!-- משקל -->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="משקל בק״ג"
-            android:textColor="#FFFFFF"
+            android:text="משקל בק״ג" android:labelFor="@id/editSettingsWeight"
+            android:textColor="@color/rf_text"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -72,18 +73,18 @@
             android:layout_height="55dp"
             android:hint="משקל"
             android:inputType="numberDecimal"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#777777"
-            android:backgroundTint="#8FA653"
-            android:layout_marginBottom="20dp" />
+            android:textColor="@color/rf_text"
+            android:textColorHint="@color/rf_text_muted"
+
+            android:layout_marginBottom="20dp" android:background="@drawable/readyfit_input" />
 
         <!-- גובה -->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="גובה בס״מ"
-            android:textColor="#FFFFFF"
+            android:text="גובה בס״מ" android:labelFor="@id/editSettingsHeight"
+            android:textColor="@color/rf_text"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -93,18 +94,18 @@
             android:layout_height="55dp"
             android:hint="גובה"
             android:inputType="number"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#777777"
-            android:backgroundTint="#8FA653"
-            android:layout_marginBottom="20dp" />
+            android:textColor="@color/rf_text"
+            android:textColorHint="@color/rf_text_muted"
+
+            android:layout_marginBottom="20dp" android:background="@drawable/readyfit_input" />
 
         <!-- זמן 2 ק"מ -->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="זמן ריצת 2 ק״מ"
-            android:textColor="#FFFFFF"
+            android:text="זמן ריצת 2 ק״מ" android:labelFor="@id/editSettingsRunTime"
+            android:textColor="@color/rf_text"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -114,10 +115,10 @@
             android:layout_height="55dp"
             android:hint="לדוגמה 8:30"
             android:inputType="text"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#777777"
-            android:backgroundTint="#8FA653"
-            android:layout_marginBottom="25dp" />
+            android:textColor="@color/rf_text"
+            android:textColorHint="@color/rf_text_muted"
+
+            android:layout_marginBottom="25dp" android:background="@drawable/readyfit_input" />
 
         <!-- יחידת יעד -->
 
@@ -125,7 +126,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="יחידת יעד"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="18sp"
             android:textStyle="bold"
             android:layout_marginBottom="10dp" />
@@ -134,7 +135,7 @@
             android:id="@+id/spinnerTargetUnit"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:backgroundTint="#8FA653"
+            android:backgroundTint="@color/rf_accent"
             android:layout_marginBottom="30dp" />
 
         <!-- שמירת שינויים -->
@@ -144,11 +145,12 @@
             android:layout_width="match_parent"
             android:layout_height="58dp"
             android:text="שמור שינויים"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_background"
             android:textSize="17sp"
             android:textStyle="bold"
-            android:backgroundTint="#667A38"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="12dp"
+            app:backgroundTint="@color/rf_accent"
+            app:cornerRadius="16dp" />
 
         <!-- חזרה -->
 
@@ -157,10 +159,13 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="חזרה למסך הבית"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="16sp"
-            android:backgroundTint="#343832"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="12dp"
+            app:backgroundTint="@color/rf_surface_raised"
+            app:cornerRadius="16dp"
+            app:strokeColor="@color/rf_border"
+            app:strokeWidth="1dp" />
 
         <!-- התנתקות -->
 
@@ -169,11 +174,12 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="התנתקות"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:backgroundTint="#7A3838"
-            android:layout_marginBottom="30dp" />
+            android:layout_marginBottom="30dp"
+            app:backgroundTint="#482C28"
+            app:cornerRadius="16dp" />
 
     </LinearLayout>
 

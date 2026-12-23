@@ -2,14 +2,16 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#151713"
+    android:background="@color/rf_background"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layoutDirection="rtl"
         android:orientation="vertical"
         android:padding="25dp">
 
@@ -19,7 +21,7 @@
             android:text="READYFIT"
             android:textSize="17sp"
             android:textStyle="bold"
-            android:textColor="#8FA653"
+            android:textColor="@color/rf_accent"
             android:gravity="center"
             android:letterSpacing="0.15"
             android:layout_marginTop="30dp"
@@ -31,7 +33,7 @@
             android:text="בחר את היעד שלך"
             android:textSize="32sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:gravity="center"
             android:layout_marginBottom="10dp" />
 
@@ -40,7 +42,7 @@
             android:layout_height="wrap_content"
             android:text="לאיזו יחידה אתה מתכונן?"
             android:textSize="16sp"
-            android:textColor="#AAAAAA"
+            android:textColor="@color/rf_text_secondary"
             android:gravity="center"
             android:layout_marginBottom="35dp" />
 
@@ -50,14 +52,15 @@
         <TextView
             android:id="@+id/cardShayetet"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="wrap_content"
+            android:minHeight="92dp"
             android:text="שייטת 13\nים • סיבולת • כוח"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
+            android:textColor="@color/rf_text"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:padding="22dp"
-            android:background="#343832"
+            android:gravity="center_vertical|end"
+            android:padding="18dp"
+            android:background="@drawable/target_card"
             android:clickable="true"
             android:focusable="true"
             android:layout_marginBottom="15dp" />
@@ -68,14 +71,15 @@
         <TextView
             android:id="@+id/cardMatkal"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="wrap_content"
+            android:minHeight="92dp"
             android:text="סיירת מטכ״ל\nריצה • סיבולת • מאמץ"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
+            android:textColor="@color/rf_text"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:padding="22dp"
-            android:background="#343832"
+            android:gravity="center_vertical|end"
+            android:padding="18dp"
+            android:background="@drawable/target_card"
             android:clickable="true"
             android:focusable="true"
             android:layout_marginBottom="15dp" />
@@ -86,14 +90,15 @@
         <TextView
             android:id="@+id/cardShaldag"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="wrap_content"
+            android:minHeight="92dp"
             android:text="שלדג\nמהירות • כוח • סיבולת"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
+            android:textColor="@color/rf_text"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:padding="22dp"
-            android:background="#343832"
+            android:gravity="center_vertical|end"
+            android:padding="18dp"
+            android:background="@drawable/target_card"
             android:clickable="true"
             android:focusable="true"
             android:layout_marginBottom="15dp" />
@@ -104,14 +109,15 @@
         <TextView
             android:id="@+id/cardCommando"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="wrap_content"
+            android:minHeight="92dp"
             android:text="חטיבת הקומנדו\nכוח • זריזות • סיבולת"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
+            android:textColor="@color/rf_text"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:padding="22dp"
-            android:background="#343832"
+            android:gravity="center_vertical|end"
+            android:padding="18dp"
+            android:background="@drawable/target_card"
             android:clickable="true"
             android:focusable="true"
             android:layout_marginBottom="25dp" />
@@ -124,7 +130,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="בחר אחת מהיחידות"
-            android:textColor="#9BB75A"
+            android:textColor="@color/rf_accent"
             android:textSize="18sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -138,10 +144,11 @@
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:text="המשך לתוכנית שלי"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_background"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:backgroundTint="#667A38"
+            app:backgroundTint="@color/rf_accent"
+            app:cornerRadius="16dp"
             android:layout_marginBottom="30dp" />
 
     </LinearLayout>

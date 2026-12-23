@@ -3,6 +3,7 @@ package com.example.readyfit;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -11,6 +12,8 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,6 +38,7 @@ public class HomeActivity extends AppCompatActivity {
     private TextView txtWorkoutTitle, txtWorkoutDescription, txtWorkoutDuration;
     private TextView txtAnalysisTitle, txtAnalysisExplanation, txtPlanStatus;
     private LinearLayout monthlyPlanContainer;
+    private ProgressBar monthlyProgressBar;
     private Button btnStartWorkout, btnPainResolved;
     private FirebaseAuth auth;
     private FirebaseFirestore db;
@@ -75,10 +79,11 @@ public class HomeActivity extends AppCompatActivity {
         txtAnalysisExplanation = findViewById(R.id.txtAnalysisExplanation);
         txtPlanStatus = findViewById(R.id.txtPlanStatus);
         monthlyPlanContainer = findViewById(R.id.monthlyPlanContainer);
+        monthlyProgressBar = findViewById(R.id.progressMonthlyPlan);
         btnStartWorkout = findViewById(R.id.btnStartWorkout);
         btnPainResolved = findViewById(R.id.btnPainResolved);
 
-        btnStartWorkout.setEnabled(false);
+        setStartWorkoutEnabled(false);
         btnStartWorkout.setOnClickListener(v -> startTodayWorkout());
         findViewById(R.id.btnSettings).setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
@@ -110,9 +115,10 @@ public class HomeActivity extends AppCompatActivity {
         currentPlan = null;
         todayWorkout = null;
         completedDates.clear();
-        btnStartWorkout.setEnabled(false);
+        setStartWorkoutEnabled(false);
         txtPlanStatus.setText("טוען את התוכנית החודשית...");
         monthlyPlanContainer.removeAllViews();
+        monthlyProgressBar.setProgress(0);
         btnPainResolved.setVisibility(View.GONE);
 
         loadUserData(user.getUid());
@@ -242,7 +248,7 @@ public class HomeActivity extends AppCompatActivity {
         txtPlanStatus.setText(existing == null
                 ? "ה-AI בונה תוכנית אימונים ל-30 ימים..."
                 : "מעדכן את האימונים העתידיים לפי המשוב החדש...");
-        btnStartWorkout.setEnabled(false);
+        setStartWorkoutEnabled(false);
         aiGenerator.generateMonthlyPlan(currentAge, currentWeight, currentHeight,
                 currentRunTime, currentTargetUnit, feedbackSummary, existing, completed,
                 new MonthlyPlanAiGenerator.PlanCallback() {
@@ -287,12 +293,13 @@ public class HomeActivity extends AppCompatActivity {
 
     private void renderPlan(MonthlyWorkoutPlan plan) {
         monthlyPlanContainer.removeAllViews();
+        monthlyProgressBar.setProgress(0);
         todayWorkout = null;
         if (plan == null) {
             txtWorkoutTitle.setText(painActive ? "האימון מושהה" : "התוכנית עדיין לא זמינה");
             txtWorkoutDescription.setText(painActive ? "יש לברר את דיווח הכאב לפני חזרה לאימון." : "התוכנית תופיע כאן לאחר יצירתה.");
             txtWorkoutDuration.setText("");
-            btnStartWorkout.setEnabled(false);
+            setStartWorkoutEnabled(false);
             return;
         }
 
@@ -303,12 +310,16 @@ public class HomeActivity extends AppCompatActivity {
             if (workout.date.equals(today)) todayWorkout = workout;
             if (completedDates.contains(workout.date)) finished++;
             else if (workout.date.compareTo(today) < 0) missed++;
-            addWorkoutRow(workout, today);
         }
-        String planSummary = plan.summary == null || plan.summary.trim().isEmpty()
-                ? "" : "\n" + plan.summary;
-        txtPlanStatus.setText("30 ימים • " + finished + " הושלמו • " + missed + " הוחמצו" + planSummary
+        int points = finished * 10;
+        monthlyProgressBar.setProgress(finished);
+        String summary = plan.summary == null ? "" : plan.summary.trim();
+        if (summary.length() > 160) summary = summary.substring(0, 157).trim() + "…";
+        String planSummary = summary.isEmpty() ? "" : "\n" + summary;
+        txtPlanStatus.setText(finished + " מתוך 30 אימונים הושלמו  •  " + missed + " לא הושלמו"
+                + "\n" + points + " נקודות  •  " + progressLevel(points) + planSummary
                 + (painActive ? "\nהאימונים מושהים בגלל דיווח כאב." : ""));
+        addMonthlyPlanButton(plan, today, finished, points);
 
         if (todayWorkout == null) {
             txtWorkoutTitle.setText("אין אימון בתוכנית להיום");
@@ -320,12 +331,73 @@ public class HomeActivity extends AppCompatActivity {
             txtWorkoutDuration.setText(todayWorkout.restDay ? "יום התאוששות" : "משך משוער: " + todayWorkout.duration);
         }
         btnStartWorkout.setText(todayWorkout != null && todayWorkout.restDay ? "היום יום התאוששות" : "התחל את אימון היום");
-        btnStartWorkout.setEnabled(todayWorkout != null && !todayWorkout.restDay && !painActive
-                && !completedDates.contains(today));
+        boolean canStartToday = todayWorkout != null && !todayWorkout.restDay && !painActive
+                && !completedDates.contains(today);
+        setStartWorkoutEnabled(canStartToday);
         btnPainResolved.setVisibility(painActive ? View.VISIBLE : View.GONE);
     }
 
-    private void addWorkoutRow(MonthlyWorkoutPlan.DailyWorkout workout, String today) {
+    private void addMonthlyPlanButton(MonthlyWorkoutPlan plan, String today, int finished, int points) {
+        Button openPlan = new Button(this);
+        openPlan.setAllCaps(false);
+        openPlan.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        openPlan.setText("📅  פתיחת תוכנית 30 הימים\n" + finished + "/30 הושלמו  •  " + points + " נקודות");
+        openPlan.setTextColor(0xFFFFFFFF);
+        openPlan.setTextSize(15);
+        openPlan.setMinHeight(dp(64));
+        openPlan.setPadding(dp(18), dp(10), dp(18), dp(10));
+        openPlan.setBackgroundResource(R.drawable.readyfit_button_secondary);
+        openPlan.setContentDescription("פתיחת תוכנית האימונים ל-30 ימים. " + finished
+                + " אימונים הושלמו ונצברו " + points + " נקודות.");
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.setMargins(0, 0, 0, dp(8));
+        monthlyPlanContainer.addView(openPlan, params);
+        openPlan.setOnClickListener(v -> showMonthlyPlan(plan, today));
+    }
+
+    private void setStartWorkoutEnabled(boolean enabled) {
+        btnStartWorkout.setEnabled(enabled);
+        btnStartWorkout.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                getColor(enabled ? R.color.rf_accent : R.color.rf_surface_raised)));
+        btnStartWorkout.setTextColor(getColor(
+                enabled ? R.color.rf_background : R.color.rf_text_secondary));
+    }
+
+    private void showMonthlyPlan(MonthlyWorkoutPlan plan, String today) {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(false);
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(dp(4), dp(8), dp(4), dp(8));
+        final Button[] todayRow = {null};
+        for (MonthlyWorkoutPlan.DailyWorkout workout : plan.workouts) {
+            Button row = addWorkoutRow(list, workout, today);
+            if (workout.date.equals(today)) todayRow[0] = row;
+        }
+        scroll.addView(list);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("תוכנית האימונים — 30 ימים")
+                .setView(scroll)
+                .setNegativeButton("סגירה", null)
+                .create();
+        dialog.setOnShowListener(ignored -> {
+            int maxHeight = dp(410);
+            scroll.getLayoutParams().height = Math.min(
+                    dp(64) * plan.workouts.size(), maxHeight);
+            scroll.requestLayout();
+            if (todayRow[0] != null) {
+                todayRow[0].post(() -> scroll.smoothScrollTo(0, todayRow[0].getTop()));
+            }
+        });
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(R.drawable.readyfit_dialog_background);
+        }
+    }
+
+    private Button addWorkoutRow(LinearLayout list, MonthlyWorkoutPlan.DailyWorkout workout, String today) {
         boolean completed = completedDates.contains(workout.date);
         String state;
         if (completed) state = "✓ הושלם";
@@ -338,13 +410,33 @@ public class HomeActivity extends AppCompatActivity {
         row.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         row.setText(state + "   " + displayDate(workout.date) + "\n" + workout.title);
         row.setTextColor(0xFFFFFFFF);
-        row.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                completed ? 0xFF46533A : workout.date.equals(today) ? 0xFF657D39 : 0xFF30352C));
+        row.setTextSize(15);
+        row.setMinHeight(dp(64));
+        row.setPadding(dp(14), dp(10), dp(14), dp(10));
+        int rowColor = completed ? 0xFF2D3C2F
+                : workout.date.equals(today) ? 0xFF586F34
+                : workout.date.compareTo(today) < 0 ? 0xFF302B2A : 0xFF222A22;
+        int borderColor = completed ? 0xFF7EA64A
+                : workout.date.equals(today) ? 0xFFC5ED68 : 0xFF3B483B;
+        GradientDrawable rowBackground = new GradientDrawable();
+        rowBackground.setColor(rowColor);
+        rowBackground.setCornerRadius(dp(14));
+        rowBackground.setStroke(dp(1), borderColor);
+        row.setBackground(rowBackground);
+        row.setContentDescription(state + ", " + displayDate(workout.date) + ", " + workout.title);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.setMargins(0, 0, 0, dp(7));
-        monthlyPlanContainer.addView(row, params);
+        list.addView(row, params);
         row.setOnClickListener(v -> showWorkoutDetails(workout, today));
+        return row;
+    }
+
+    private static String progressLevel(int points) {
+        if (points >= 250) return "רמה: מוביל";
+        if (points >= 100) return "רמה: מתמיד";
+        if (points >= 30) return "רמה: מתחיל להתקדם";
+        return "רמה: התחלה טובה";
     }
 
     private void showWorkoutDetails(MonthlyWorkoutPlan.DailyWorkout workout, String today) {
@@ -362,7 +454,11 @@ public class HomeActivity extends AppCompatActivity {
         else if (workout.date.compareTo(today) > 0) {
             dialog.setPositiveButton("הבנתי", null);
         }
-        dialog.show();
+        AlertDialog detailsDialog = dialog.create();
+        detailsDialog.show();
+        if (detailsDialog.getWindow() != null) {
+            detailsDialog.getWindow().setBackgroundDrawableResource(R.drawable.readyfit_dialog_background);
+        }
     }
 
     private void startTodayWorkout() {

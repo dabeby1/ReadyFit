@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Collections;
+import java.util.Locale;
 
 public class WorkoutGenerator {
 
@@ -354,7 +355,7 @@ public class WorkoutGenerator {
 
         for (String exercise : library) {
 
-            String value = exercise.toLowerCase();
+            String value = exercise.toLowerCase(Locale.ROOT);
             boolean match = false;
 
             switch (category) {

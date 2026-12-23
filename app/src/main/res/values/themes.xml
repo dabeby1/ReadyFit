@@ -1,9 +1,18 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.ReadyFit" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.ReadyFit" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/rf_accent</item>
+        <item name="colorOnPrimary">@color/rf_background</item>
+        <item name="colorSecondary">@color/rf_accent_dark</item>
+        <item name="colorOnSecondary">@color/rf_text</item>
+        <item name="colorSurface">@color/rf_surface</item>
+        <item name="colorOnSurface">@color/rf_text</item>
+        <item name="android:colorAccent">@color/rf_accent</item>
+        <item name="android:windowBackground">@color/rf_background</item>
+        <item name="android:statusBarColor">@color/rf_background</item>
+        <item name="android:navigationBarColor">@color/rf_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
     </style>
-
     <style name="Theme.ReadyFit" parent="Base.Theme.ReadyFit" />
 </resources>

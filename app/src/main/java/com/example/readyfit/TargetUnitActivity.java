@@ -57,20 +57,16 @@ public class TargetUnitActivity extends AppCompatActivity {
         selectedUnit = unit;
 
         resetCardColors();
-        selectedCard.setBackgroundColor(
-                getResources().getColor(R.color.olive_green)
-        );
+        setCardSelected(selectedCard, true);
 
         txtSelectedUnit.setText("היעד שלך: " + unit);
     }
 
     private void resetCardColors() {
-        int defaultColor = getResources().getColor(android.R.color.darker_gray);
-
-        cardShayetet.setBackgroundColor(defaultColor);
-        cardMatkal.setBackgroundColor(defaultColor);
-        cardShaldag.setBackgroundColor(defaultColor);
-        cardCommando.setBackgroundColor(defaultColor);
+        setCardSelected(cardShayetet, false);
+        setCardSelected(cardMatkal, false);
+        setCardSelected(cardShaldag, false);
+        setCardSelected(cardCommando, false);
     }
 
     private void loadSelectedUnit() {
@@ -108,14 +104,22 @@ public class TargetUnitActivity extends AppCompatActivity {
         resetCardColors();
 
         if (unit.equals("שייטת 13")) {
-            cardShayetet.setBackgroundColor(getResources().getColor(R.color.olive_green));
+            setCardSelected(cardShayetet, true);
         } else if (unit.equals("סיירת מטכ״ל")) {
-            cardMatkal.setBackgroundColor(getResources().getColor(R.color.olive_green));
+            setCardSelected(cardMatkal, true);
         } else if (unit.equals("שלדג")) {
-            cardShaldag.setBackgroundColor(getResources().getColor(R.color.olive_green));
+            setCardSelected(cardShaldag, true);
         } else if (unit.equals("חטיבת הקומנדו")) {
-            cardCommando.setBackgroundColor(getResources().getColor(R.color.olive_green));
+            setCardSelected(cardCommando, true);
         }
+    }
+
+    private void setCardSelected(TextView card, boolean selected) {
+        card.setBackgroundResource(selected ? R.drawable.target_card_selected : R.drawable.target_card);
+        card.setSelected(selected);
+        card.setTextColor(getColor(selected ? R.color.rf_text : R.color.rf_text_secondary));
+        card.setContentDescription(card.getText().toString().replace("\n", ". ")
+                + (selected ? ". נבחר" : ". הקש כדי לבחור"));
     }
 
     private void saveUnitAndContinue() {

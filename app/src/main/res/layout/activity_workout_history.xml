@@ -1,22 +1,27 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#10120F"
+    android:background="@color/rf_background"
+    android:fitsSystemWindows="true"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="22dp">
+        android:paddingLeft="22dp"
+        android:paddingTop="16dp"
+        android:paddingRight="22dp"
+        android:paddingBottom="22dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="READYFIT"
-            android:textColor="#9DBA55"
+            android:textColor="@color/rf_accent"
             android:textSize="18sp"
             android:textStyle="bold"
             android:letterSpacing="0.15"
@@ -26,18 +31,18 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="היסטוריית האימונים"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="27sp"
             android:textStyle="bold"
-            android:gravity="right" />
+            android:gravity="end" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="כאן אפשר לעקוב אחרי הביצועים והמשובים שלך"
-            android:textColor="#AEB5A5"
+            android:textColor="@color/rf_text_secondary"
             android:textSize="14sp"
-            android:gravity="right"
+            android:gravity="end"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="25dp" />
 
@@ -53,19 +58,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="סיכום ההתקדמות שלך"
-                android:textColor="#AEB5A5"
+                android:textColor="@color/rf_text_secondary"
                 android:textSize="15sp"
-                android:gravity="right" />
+                android:gravity="end" />
 
             <TextView
                 android:id="@+id/txtWorkoutCount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="מספר אימונים שהושלמו: 0"
-                android:textColor="#A8C25E"
+                android:textColor="@color/rf_accent"
                 android:textSize="21sp"
                 android:textStyle="bold"
-                android:gravity="right"
+                android:gravity="end"
                 android:layout_marginTop="10dp" />
 
         </LinearLayout>
@@ -75,38 +80,40 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="טוען היסטוריה..."
-            android:textColor="#AEB5A5"
+            android:textColor="@color/rf_text_secondary"
             android:textSize="15sp"
-            android:gravity="right"
+            android:gravity="end"
             android:layout_marginBottom="18dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="המשובים שלך"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="21sp"
             android:textStyle="bold"
-            android:gravity="right"
+            android:gravity="end"
             android:layout_marginBottom="15dp" />
 
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/historyContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false"
+            android:importantForAccessibility="yes" />
 
         <Button
             android:id="@+id/btnBack"
             android:layout_width="match_parent"
             android:layout_height="58dp"
             android:text="חזרה למסך הבית"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_background"
             android:textSize="17sp"
             android:textStyle="bold"
-            android:backgroundTint="#718D3B"
+            app:backgroundTint="@color/rf_accent"
             android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="20dp" app:cornerRadius="16dp" />
 
     </LinearLayout>
 

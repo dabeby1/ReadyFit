@@ -3,4 +3,14 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="olive_green">#667A38</color>
+    <color name="rf_background">#0D110E</color>
+    <color name="rf_surface">#151B16</color>
+    <color name="rf_surface_raised">#20291F</color>
+    <color name="rf_accent">#C5ED68</color>
+    <color name="rf_accent_dark">#718D3B</color>
+    <color name="rf_text">#F4F6F1</color>
+    <color name="rf_text_secondary">#B8C1B2</color>
+    <color name="rf_text_muted">#8D9888</color>
+    <color name="rf_border">#303B30</color>
+    <color name="rf_danger">#E08A75</color>
 </resources>

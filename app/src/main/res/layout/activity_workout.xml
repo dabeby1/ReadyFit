@@ -1,8 +1,9 @@
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#10120F"
+    android:background="@color/rf_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="READYFIT"
-            android:textColor="#9DBA55"
+            android:textColor="@color/rf_accent"
             android:textSize="30sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -27,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="האימון שלך מתחיל עכשיו"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="20sp"
             android:gravity="center"
             android:layout_marginTop="10dp" />
@@ -37,7 +38,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="אימון כושר קרבי"
-            android:textColor="#9DBA55"
+            android:textColor="@color/rf_accent"
             android:textSize="24sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -48,7 +49,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="רמת האימון"
-            android:textColor="#BBBBBB"
+            android:textColor="@color/rf_text_muted"
             android:textSize="15sp"
             android:gravity="center"
             android:layout_marginTop="8dp" />
@@ -57,7 +58,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#20251C"
+            android:background="@drawable/home_card"
             android:padding="18dp"
             android:layout_marginTop="22dp">
 
@@ -65,7 +66,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="משך האימון המתוכנן"
-                android:textColor="#BBBBBB"
+                android:textColor="@color/rf_text_muted"
                 android:textSize="15sp"
                 android:gravity="center" />
 
@@ -74,7 +75,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="45 דקות"
-                android:textColor="#9DBA55"
+                android:textColor="@color/rf_accent"
                 android:textSize="30sp"
                 android:textStyle="bold"
                 android:gravity="center"
@@ -83,7 +84,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#454A40"
+                android:background="@color/rf_border"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp" />
 
@@ -91,7 +92,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="זמן האימון בפועל"
-                android:textColor="#BBBBBB"
+                android:textColor="@color/rf_text_muted"
                 android:textSize="15sp"
                 android:gravity="center" />
 
@@ -100,7 +101,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="00:00"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/rf_text"
                 android:textSize="42sp"
                 android:textStyle="bold"
                 android:gravity="center"
@@ -111,7 +112,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="חימום"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/rf_text"
                 android:textSize="15sp"
                 android:lineSpacingExtra="5dp"
                 android:layout_marginTop="18dp" />
@@ -122,7 +123,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#20251C"
+            android:background="@drawable/home_card"
             android:padding="22dp"
             android:layout_marginTop="20dp">
 
@@ -131,7 +132,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="תרגיל 1 מתוך 6"
-                android:textColor="#9DBA55"
+                android:textColor="@color/rf_accent"
                 android:textSize="16sp"
                 android:gravity="center" />
 
@@ -140,7 +141,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="שם התרגיל"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/rf_text"
                 android:textSize="25sp"
                 android:textStyle="bold"
                 android:gravity="center"
@@ -151,7 +152,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="משך משוער: 5 דקות"
-                android:textColor="#9DBA55"
+                android:textColor="@color/rf_accent"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:gravity="center"
@@ -162,7 +163,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="הוראות התרגיל יופיעו כאן"
-                android:textColor="#DDDDDD"
+                android:textColor="@color/rf_text_secondary"
                 android:textSize="17sp"
                 android:gravity="center"
                 android:lineSpacingExtra="8dp"
@@ -176,7 +177,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="בסיום האימון: הליכה קלה ומתיחות עדינות"
-            android:textColor="#BBBBBB"
+            android:textColor="@color/rf_text_muted"
             android:textSize="14sp"
             android:gravity="center"
             android:lineSpacingExtra="5dp"
@@ -187,22 +188,22 @@
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:text="התרגיל הבא"
-            android:textColor="#10120F"
+            android:textColor="@color/rf_background"
             android:textSize="17sp"
             android:textStyle="bold"
-            android:backgroundTint="#9DBA55"
-            android:layout_marginTop="22dp" />
+            app:backgroundTint="@color/rf_accent"
+            android:layout_marginTop="22dp" app:cornerRadius="16dp" />
 
         <Button
             android:id="@+id/btnFinishWorkout"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="סיום אימון"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/rf_text"
             android:textSize="16sp"
-            android:backgroundTint="#454A40"
+            app:backgroundTint="@color/rf_surface_raised"
             android:layout_marginTop="12dp"
-            android:layout_marginBottom="25dp" />
+            android:layout_marginBottom="25dp" app:cornerRadius="16dp" />
 
     </LinearLayout>
 </ScrollView>

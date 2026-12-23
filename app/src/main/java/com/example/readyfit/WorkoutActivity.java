@@ -379,7 +379,7 @@ public class WorkoutActivity extends AppCompatActivity {
 
     private ExerciseInfo getExerciseInfo(String name) {
 
-        String n = name.toLowerCase();
+        String n = name.toLowerCase(Locale.ROOT);
 
         if (n.contains("שחיי") || n.contains("במים")) {
             return new ExerciseInfo(

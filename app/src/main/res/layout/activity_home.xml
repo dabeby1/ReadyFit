@@ -1,271 +1,370 @@
-
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#10120F"
-    android:fillViewport="true">
+    android:background="@color/rf_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="READYFIT"
-            android:textColor="#9DBA55"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.15"
-            android:paddingLeft="22dp"
-            android:paddingRight="22dp"
-            android:paddingTop="25dp"
-            android:paddingBottom="18dp" />
-
-        <ImageView
-            android:id="@+id/imgUnit"
-            android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:scaleType="centerCrop"
-            android:contentDescription="תמונת יחידת היעד" />
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingTop="10dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="28dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="22dp">
+            android:layout_marginBottom="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/brand_mark"
+                android:gravity="center"
+                android:text="R"
+                android:textColor="@color/rf_background"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:contentDescription="ReadyFit" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.12"
+                    android:text="READYFIT"
+                    android:textColor="@color/rf_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="מתקדמים צעד אחרי צעד"
+                    android:textColor="@color/rf_text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="היעד שלך"
-                android:textColor="#8B9186"
-                android:textSize="14sp"
+                android:background="@drawable/status_chip"
+                android:paddingLeft="12dp"
+                android:paddingTop="7dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="7dp"
+                android:text="30 יום"
+                android:textColor="@color/rf_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="210dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/hero_frame"
+            android:clipToOutline="true"
+            android:contentDescription="תמונת יחידת היעד">
+
+            <ImageView
+                android:id="@+id/imgUnit"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#77090D0A" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:gravity="end"
+                    android:text="היעד שלך"
+                    android:textColor="@color/rf_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtTargetUnit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="יחידת יעד"
+                    android:textColor="@color/rf_text"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:gravity="end"
+            android:text="נתוני הפתיחה שלך"
+            android:textColor="@color/rf_text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="30dp"
+            android:background="@drawable/home_card"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp"
+            android:paddingTop="18dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="18dp">
+
+            <TextView
+                android:id="@+id/txtAge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="גיל\n--"
+                android:textColor="@color/rf_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="38dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/rf_border" />
+
+            <TextView
+                android:id="@+id/txtWeight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="משקל\n--"
+                android:textColor="@color/rf_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="38dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/rf_border" />
+
+            <TextView
+                android:id="@+id/txtRunTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="2 ק״מ\n--"
+                android:textColor="@color/rf_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="היום"
+            android:textColor="@color/rf_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="האימון שלך להיום"
+            android:textColor="@color/rf_text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/workout_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/txtWorkoutTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="אימון READYFIT"
+                android:textColor="@color/rf_text"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/txtTargetUnit"
+                android:id="@+id/txtWorkoutDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="יחידת יעד"
-                android:textColor="#FFFFFF"
-                android:textSize="30sp"
-                android:textStyle="bold"
-                android:layout_marginTop="3dp"
-                android:layout_marginBottom="25dp" />
+                android:layout_marginBottom="14dp"
+                android:lineSpacingExtra="3dp"
+                android:text="ריצה • כוח • סיבולת"
+                android:textColor="@color/rf_text_secondary"
+                android:textSize="15sp" />
 
             <TextView
+                android:id="@+id/txtWorkoutDuration"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="הנתונים שלך"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
+                android:text="משך משוער: 45 דקות"
+                android:textColor="@color/rf_accent"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:background="@drawable/home_card"
-                android:padding="18dp"
-                android:layout_marginBottom="30dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/home_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:text="הניתוח החכם שלך" android:textColor="@color/rf_accent" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/txtAnalysisTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="טוען ניתוח..." android:textColor="@color/rf_text" android:textSize="17sp" android:textStyle="bold" />
+            <TextView android:id="@+id/txtAnalysisExplanation" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="4dp" android:text="המערכת מנתחת את המשובים שלך" android:textColor="@color/rf_text_secondary" android:textSize="14sp" />
+        </LinearLayout>
+        <Button
+    android:id="@+id/btnStartWorkout"
+    android:layout_width="match_parent"
+    android:layout_height="58dp"
+    android:layout_marginBottom="12dp"
+    android:minHeight="48dp"
+    android:text="התחל אימון"
+    android:textColor="@color/rf_background"
+    android:textSize="17sp"
+    android:textStyle="bold"
+    app:backgroundTint="@color/rf_accent"
+    app:cornerRadius="16dp" />
 
-                <TextView
-                    android:id="@+id/txtAge"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="גיל\n--"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:gravity="center" />
+        <Button
+    android:id="@+id/btnPainResolved"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:layout_marginBottom="12dp"
+    android:text="הכאב חלף — בקשת תוכנית חזרה הדרגתית"
+    android:textColor="@color/rf_text"
+    android:textSize="14sp"
+    android:textStyle="bold"
+    android:visibility="gone"
+    app:backgroundTint="@color/rf_surface_raised"
+    app:cornerRadius="16dp"
+    app:strokeColor="@color/rf_border"
+    app:strokeWidth="1dp" />
 
-                <TextView
-                    android:id="@+id/txtWeight"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="משקל\n--"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:gravity="center" />
+        <Button
+    android:id="@+id/btnWorkoutHistory"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    android:layout_marginBottom="28dp"
+    android:text="היסטוריית האימונים שלי"
+    android:textColor="@color/rf_text"
+    android:textSize="15sp"
+    android:textStyle="bold"
+    app:backgroundTint="@color/rf_surface_raised"
+    app:cornerRadius="16dp"
+    app:strokeColor="@color/rf_border"
+    app:strokeWidth="1dp" />
 
-                <TextView
-                    android:id="@+id/txtRunTime"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="2 ק״מ\n--"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:gravity="center" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:gravity="end"
+            android:text="המסלול שלך  •  30 ימים"
+            android:textColor="@color/rf_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
-            </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="תוכנית האימונים שלך"
+            android:textColor="@color/rf_text"
+            android:textSize="23sp"
+            android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="האימון שלך להיום"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/workout_card"
-                android:padding="22dp"
-                android:layout_marginBottom="18dp">
-
-                <TextView
-                    android:id="@+id/txtWorkoutTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="אימון READYFIT"
-                    android:textColor="#FFFFFF"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <TextView
-                    android:id="@+id/txtWorkoutDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="ריצה • כוח • סיבולת"
-                    android:textColor="#C1C6BB"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="15dp" />
-
-                <TextView
-                    android:id="@+id/txtWorkoutDuration"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="משך משוער: 45 דקות"
-                    android:textColor="#A8C25E"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-
-            <!-- Show feedback analysis and workout actions before the long monthly schedule. -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/home_card"
-                android:padding="20dp"
-                android:layout_marginBottom="20dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="🧠 הניתוח החכם שלי"
-                    android:textColor="#9DBA55"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="12dp" />
-
-                <TextView
-                    android:id="@+id/txtAnalysisTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="טוען ניתוח..."
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:id="@+id/txtAnalysisExplanation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="המערכת מנתחת את המשובים שלך"
-                    android:textColor="#C1C6BB"
-                    android:textSize="15sp"
-                    android:lineSpacingExtra="4dp" />
-            </LinearLayout>
-
-            <Button
-                android:id="@+id/btnStartWorkout"
-                android:layout_width="match_parent"
-                android:layout_height="62dp"
-                android:text="התחל אימון"
-                android:textColor="#FFFFFF"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:backgroundTint="#718D3B"
-                android:layout_marginBottom="12dp" />
-
-            <Button
-                android:id="@+id/btnPainResolved"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:text="הכאב חלף — בקשת תוכנית חזרה הדרגתית"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:backgroundTint="#8B6540"
-                android:visibility="gone"
-                android:layout_marginBottom="12dp" />
-
-            <Button
-                android:id="@+id/btnWorkoutHistory"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:text="📊  היסטוריית האימונים שלי"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:backgroundTint="#596D35"
-                android:layout_marginBottom="12dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="התוכנית החודשית שלך"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/home_card"
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <TextView
                 android:id="@+id/txtPlanStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
                 android:text="טוען את התוכנית החודשית..."
-                android:textColor="#C1C6BB"
-                android:textSize="15sp"
-                android:lineSpacingExtra="3dp"
-                android:layout_marginBottom="12dp" />
+                android:textColor="@color/rf_text_secondary"
+                android:textSize="14sp" />
+
+            <ProgressBar
+                android:id="@+id/progressMonthlyPlan"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="14dp"
+                android:max="30"
+                android:progress="0"
+                android:progressBackgroundTint="@color/rf_border"
+                android:progressTint="@color/rf_accent" />
 
             <LinearLayout
                 android:id="@+id/monthlyPlanContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="20dp" />
-
-            <Button
-                android:id="@+id/btnSettings"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:text="⚙  הגדרות ופרופיל"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:backgroundTint="#343832"
-                android:layout_marginBottom="35dp" />
-
+                android:layout_marginTop="14dp"
+                android:orientation="vertical" />
         </LinearLayout>
 
-    </LinearLayout>
+        <Button
+    android:id="@+id/btnSettings"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    android:text="הגדרות ופרופיל"
+    android:textColor="@color/rf_text_secondary"
+    android:textSize="15sp"
+    android:textStyle="bold"
+    app:backgroundTint="@color/rf_surface"
+    app:cornerRadius="16dp"
+    app:strokeColor="@color/rf_border"
+    app:strokeWidth="1dp" />
 
+    </LinearLayout>
 </ScrollView>

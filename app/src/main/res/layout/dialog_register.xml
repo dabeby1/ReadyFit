@@ -2,11 +2,12 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="#F8F8F4">
+    android:background="@drawable/readyfit_dialog_background">
 
     <!-- כותרת -->
     <TextView
@@ -15,7 +16,7 @@
         android:text="הרשמה ל-READYFIT"
         android:textSize="26sp"
         android:textStyle="bold"
-        android:textColor="#556B2F"
+        android:textColor="@color/rf_accent"
         android:gravity="center"
         android:layout_marginBottom="24dp" />
 
@@ -29,7 +30,7 @@
         android:inputType="textEmailAddress"
         android:padding="12dp"
         android:textSize="16sp"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginBottom="12dp" android:textColor="@color/rf_text" android:textColorHint="@color/rf_text_muted" android:background="@drawable/readyfit_input" />
 
 
     <!-- סיסמה -->
@@ -41,7 +42,7 @@
         android:inputType="textPassword"
         android:padding="12dp"
         android:textSize="16sp"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginBottom="12dp" android:textColor="@color/rf_text" android:textColorHint="@color/rf_text_muted" android:background="@drawable/readyfit_input" />
 
 
     <!-- אימות סיסמה -->
@@ -53,30 +54,14 @@
         android:inputType="textPassword"
         android:padding="12dp"
         android:textSize="16sp"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginBottom="24dp" android:textColor="@color/rf_text" android:textColorHint="@color/rf_text_muted" android:background="@drawable/readyfit_input" />
 
 
     <!-- כפתור הרשמה -->
-    <Button
-        android:id="@+id/btnRegister"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:text="הרשמה"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:backgroundTint="#556B2F"
-        android:layout_marginBottom="8dp" />
+    <Button android:id="@+id/btnRegister" android:layout_width="match_parent" android:layout_height="55dp" android:text="הרשמה" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/rf_background" app:backgroundTint="@color/rf_accent" app:cornerRadius="16dp" android:layout_marginBottom="8dp" />
 
 
     <!-- כפתור ביטול -->
-    <Button
-        android:id="@+id/btnCancel"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:text="ביטול"
-        android:textSize="16sp"
-        android:textColor="#556B2F"
-        android:backgroundTint="#E8E8E2" />
+    <Button android:id="@+id/btnCancel" android:layout_width="match_parent" android:layout_height="50dp" android:text="ביטול" android:textSize="16sp" android:textColor="@color/rf_text_secondary" app:backgroundTint="@color/rf_surface_raised" app:cornerRadius="14dp" />
 
 </LinearLayout>
